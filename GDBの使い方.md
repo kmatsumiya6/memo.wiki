@@ -27,17 +27,13 @@ nはnextで関数内はスルー．sはstepで関数内も追跡．cはcontinue�
 ```
 また，`(gdb) p/x hoge`みたいな感じで，表示する書式をかえれる． 
 
+|書式|意味||書式|意味|
+|---|---|---|---|---|
+|o|8進数||d|符号付き10神数|
+|x|16進数||u|符号し10神数|
+|t|2神数||c|文字|
+|f|浮動小数点||a|アドレス（16進数と同じ？）|
 
-
-|            |        Grouping           |
-| Left align | Right align | Center align |
-|:-----------|------------:|:------------:|
-| This       |        This |     This     |
-| column     |      column |    column    |
-| will       |        will |     will     |
-| be         |          be |      be      |
-| left       |       right |    center    |
-| aligned    |     aligned |   aligned    |
 
 ### 変数の型
 ```
