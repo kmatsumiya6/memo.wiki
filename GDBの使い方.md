@@ -21,13 +21,27 @@ nはnextで関数内はスルー．sはstepで関数内も追跡．cはcontinue�
 ```
 ### 変数の表示
 ```
-(gdb) p 変数名
-(gdb) p *ポインタ変数名
-(gdb) p &変数名/ポインタ変数名
+(gdb) p 変数名/ポインタ変数名    #変数表示，変数のアドレス
+(gdb) p *ポインタ変数名    #ポインタがさす変数の中身
+(gdb) p &変数名/ポインタ変数名    #変数のアドレス，ポインタ変数のアドレス
 ```
+また，`(gdb) p/x hoge`みたいな感じで，表示する書式をかえれる． 
+
+
+
+|            |        Grouping           |
+| Left align | Right align | Center align |
+|:-----------|------------:|:------------:|
+| This       |        This |     This     |
+| column     |      column |    column    |
+| will       |        will |     will     |
+| be         |          be |      be      |
+| left       |       right |    center    |
+| aligned    |     aligned |   aligned    |
+
 ### 変数の型
 ```
-(gdb) ptype
+(gdb) ptype 変数名
 ```
 ## コマンド一覧
 ## 逆引き
