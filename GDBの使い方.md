@@ -87,3 +87,7 @@ nはnextで関数内はスルー．sはstepで関数内も追跡．cはcontinue�
 (gdb) x/s    #文字列表示
 (gdb) x/x    #16進数で表示
 ```
+### スタックを一覧を表示（簡易）
+```
+(gdb) info stack
+```
