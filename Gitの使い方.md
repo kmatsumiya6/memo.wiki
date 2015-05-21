@@ -27,7 +27,7 @@ $ git commit
 $ git rm aiueo.c
 $ git -am "aiueo.cファイル削除したよ"
 ```
-commitの`-a`はaddを同時にやるって意味．`-m`はコメント．　　
+commitの`-a`はaddを同時にやるって意味．`-m`はコメント． 
 ディレクトリ毎消したいって時は，`-r`をつけて
 ```
 $ git rm -r aiueo
