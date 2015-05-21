@@ -22,3 +22,14 @@ addでディレクトリを指定した場合は一括でインデックスに�
 $ git add aiueo.c
 $ git commit
 ```
+#ファイルの削除
+```
+$ git rm aiueo.c
+$ git -am "aiueo.cファイル削除したよ"
+```
+commitの`-a`はaddを同時にやるって意味．`-m`はコメント．　　
+ディレクトリ毎消したいって時は，`-r`をつけて
+```
+$ git rm -r aiueo
+$ git commit
+```
