@@ -33,3 +33,8 @@ commitの`-a`はaddを同時にやるって意味．`-m`はコメント．
 $ git rm -r aiueo
 $ git commit
 ```
+#最新のリポジトリに戻す
+ファイルを編集してたけどやっぱり戻したいときは以下のコマンドを使う
+```
+$ git reset --hard HEAD
+```
