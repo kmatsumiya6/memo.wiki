@@ -3,4 +3,4 @@ kmatsumiyaの備忘録wiki
 
 [Gitの使い方](Gitの使い方)  
 [linuxのシグナル](linuxのシグナル)  
-
+[デバッグテクニック](デバッグテクニック)
