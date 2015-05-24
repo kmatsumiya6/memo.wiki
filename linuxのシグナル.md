@@ -1,1 +1,48 @@
 シグナルについてまとめる
+#構造体
+##siginfo_t
+128バイトのデータ構造．シグナルの発生に関する情報が入ってる．
+**sigaction**構造体の**sa_flags**メンバが**SA_SIGINFO**になってたら，シグナルハンドラ関数の第２引数に使われる．
+```
+typedef struct {
+	int si_signo;    //配送されるシグナル番号
+	int si_code;    //シグナルの発生元を示すコード（SI_USER, S_KERNELなど）
+	union sigval si_value;
+	int si_errno;    //シグナルを発生させることになったエラーコード
+	pid_t si_pid;
+	uid_t si_uid;
+	void *si_addr;
+	int si_status;
+	int si_band;
+} siginfo_t;
+```
+##sigaction
+```
+struct sigaction {
+    void     (*sa_handler)(int);    //シグナルの動作を設定．
+    void     (*sa_sigaction)(int, siginfo_t *, void *);    //シグナルの扱い方を設定
+    sigset_t   sa_mask;    //sigset_t型でシグナルハンドラ実行時のマスク設定
+    int        sa_flags;
+    void     (*sa_restorer)(void);
+};
+```
+コメントに書ききれない説明は下の表に書く  
+
+|メンバ|解説|
+|---|---|
+|sa_handler|シグナルハンドラへのポインタだったり，標準動作(SIG_DFL)(=1)，<br>シグナルの無視(SIG_IGN)(=0)を設定．|
+|sa_flags|いろいろある．シグナルハンドラに付加情報残す(SA_SIGINFO)，<br>シグナルハンドラ専用のスタック準備(SA_ONSTACK)，SIGCHLDにのみ適用されて，<br>プロセス終了時にゾンビプロセスにならない(SA_NOCLDWAIT)とかとか|
+
+##
+
+#関数
+##setup_frame()
+###概要
+**handle_signal()**から呼ばれる．シグナルハンドラを呼ぶときに，ユーザスタックにフレームを積む．
+###引数
+<dl>
+<dt>sig</dt><dd>シグナル番号</dd>
+<dt>ka</dt><dd>ksigaction構造体のアドレス</dd>
+<dt>oldset</dt><dd>ブロックするシグナルのビットマスク配列のアドレス</dd>
+<dt>regs</dt><dd>ユーザモードのレジスタを退避しているカーネルスタックのアドレス</dd>
+</dl>
