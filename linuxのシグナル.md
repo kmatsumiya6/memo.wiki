@@ -33,7 +33,21 @@ struct sigaction {
 |sa_handler|シグナルハンドラへのポインタだったり，標準動作(SIG_DFL)(=1)，<br>シグナルの無視(SIG_IGN)(=0)を設定．|
 |sa_flags|いろいろある．シグナルハンドラに付加情報残す(SA_SIGINFO)，<br>シグナルハンドラ専用のスタック準備(SA_ONSTACK)，SIGCHLDにのみ適用されて，<br>プロセス終了時にゾンビプロセスにならない(SA_NOCLDWAIT)とかとか|
 
-##
+##sigframe
+シグナルハンドラ呼ぶときに，ユーザスタックにつむスタックフレーム
+```
+struct rt_sigframe
+{
+    char __user *pretcode;
+    int sig;
+    struct siginfo __user *pinfo;
+    void __user *puc;
+    struct siginfo info;
+    struct ucontext uc;
+    struct _fpstate fpstate;
+    char retcode[8];
+};
+```
 
 #関数
 ##setup_frame()
