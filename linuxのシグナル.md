@@ -75,6 +75,7 @@ struct rt_sigframe
 ##get_sigframe()
 ###概要
 setup_frame()から呼ばれる．ユーザスタックのフレーム先頭位置を計算する．
+**(プロセススタックの先頭esp - sigframeのサイズ) & 0xfffffff8**を計算．アンド演算で８バイト境界に合わせる．
 ###引数
 ###解説
 ***
