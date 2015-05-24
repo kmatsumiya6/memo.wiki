@@ -52,7 +52,8 @@ struct rt_sigframe
 #関数
 ##setup_frame()
 ###概要
-**handle_signal()**から呼ばれる．シグナルハンドラを呼ぶときに，ユーザスタックにフレームを積む．
+**handle_signal()**から呼ばれる．シグナルハンドラを呼ぶときに，ユーザスタックにフレームを積む．<br>
+カーネルスタック書き換えて，シグナルハンドラ呼ぶようにする．
 ###引数
 <dl>
 <dt>sig</dt><dd>シグナル番号</dd>
@@ -61,7 +62,7 @@ struct rt_sigframe
 <dt>regs</dt><dd>ユーザモードのレジスタを退避しているカーネルスタックのアドレス</dd>
 </dl>
 ###解説
-ユーザスタックに積まれるデータを示す．（上が下位アドレス．スタックの成長方向は上むき）
+ユーザスタックに積まれるデータを示す．（上が下位アドレス．スタックの成長方向は上むき）  
 
 |積まれるデータ|内容|
 |---|---|
@@ -71,7 +72,15 @@ struct rt_sigframe
 |fpstate|浮動小数点レジスタ|
 |extramask|ブロックするシグナル|
 |retcode|シグナルフレームを判定する目印（sigreturnのアドレスだけど，今は使われてない）|
-
+カーネルスタックを次のように変更して，ユーザモードへ戻るとき，シグナルハンドラへ制御が移るようにする．  
+```
+regs->esp = (unsigned long) frame;    //計算して求めた値
+regs->eip = (unsigned long) ka->sa.sa_handler;    //シグナルハンドラのアドレス
+regs->eax = (unsigned long) sig;    //シグナルハンドラの引数（シグナル番号）
+regs->edx = regs->ecx = 0;    //
+regs->xds = regs->xes = regs->xss = __USER_DS    //標準設定に戻す
+regs->xcs = __USER_CS;    //標準設定に戻す
+```
 ##get_sigframe()
 ###概要
 setup_frame()から呼ばれる．ユーザスタックのフレーム先頭位置を計算する．
