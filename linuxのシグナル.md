@@ -78,6 +78,16 @@ struct sigcontext
 
 ```
 #関数
+##specific_send_sig_info()
+###概要
+指定されたプロセスひとつにシグナルを送る
+###引数
+<dl>
+<dt>sig</dt><dd></dd>
+<dt>info</dt><dd></dd>
+<dt>t</dt><dd></dd>
+</dl>
+###解説
 ##handle_signal()
 ###概要
 シグナルハンドラを呼ぶ準備をする．**do_signal()**から呼ばれる．***setup_frame()**でユーザスタックを準備して，シグナルに対応するフラグの値を確認する．<br>
@@ -126,4 +136,9 @@ setup_frame()から呼ばれる．ユーザスタックのフレーム先頭位�
 ##関数名
 ###概要
 ###引数
+
+<dl>
+<dt></dt><dd></dd>
+<dt></dt><dd></dd>
+</dl>
 ###解説
