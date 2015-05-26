@@ -75,8 +75,49 @@ struct sigcontext
  unsigned long oldmask;
  unsigned long cr2;
 };
-
 ```
+##pt_regs
+```
+struct pt_regs {
+	long ebx;
+	long ecx;
+	long edx;
+	long esi;
+	long edi;
+	long ebp;
+	long eax;
+	int  xds;
+	int  xes;
+	int  xfs;
+	int  xgs;
+	long orig_eax;
+	long eip;
+	int  xcs;
+	long eflags;
+	long esp;
+	int  xss;
+};
+```
+##sigqueue
+sigpending構造体にキューイングされるシグナルの型
+``
+struct sigqueue {
+        struct list_head list;
+        int flags;
+        siginfo_t info;
+        struct user_struct *user;
+};
+``
+##sigpending
+シグナルのキューを管理する構造体．signalでマスクされているシグナルは破棄する．
+ようは，同じシグナルをキューイングしないようにする．
+```
+struct sigpending {
+        struct list_head list;    //sigqueue型をつなぐ
+        sigset_t signal;    //シグナルマスク
+};
+```
+##
 #関数
 ##specific_send_sig_info()
 ###概要
@@ -86,6 +127,15 @@ struct sigcontext
 <dt>sig</dt><dd></dd>
 <dt>info</dt><dd></dd>
 <dt>t</dt><dd></dd>
+</dl>
+###解説
+##send_signal()
+###概要
+保留中シグナルキューにシグナルを登録する．
+###引数
+<dl>
+<dt></dt><dd></dd>
+<dt></dt><dd></dd>
 </dl>
 ###解説
 ##handle_signal()
@@ -136,7 +186,6 @@ setup_frame()から呼ばれる．ユーザスタックのフレーム先頭位�
 ##関数名
 ###概要
 ###引数
-
 <dl>
 <dt></dt><dd></dd>
 <dt></dt><dd></dd>
