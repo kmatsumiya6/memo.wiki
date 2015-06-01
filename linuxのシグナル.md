@@ -100,14 +100,14 @@ struct pt_regs {
 ```
 ##sigqueue
 sigpending構造体にキューイングされるシグナルの型
-``
+```
 struct sigqueue {
         struct list_head list;
         int flags;
         siginfo_t info;
         struct user_struct *user;
 };
-``
+```
 ##sigpending
 シグナルのキューを管理する構造体．signalでマスクされているシグナルは破棄する．
 ようは，同じシグナルをキューイングしないようにする．
