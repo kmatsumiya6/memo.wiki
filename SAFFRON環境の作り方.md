@@ -35,7 +35,7 @@ buildrootのディレクトリ内に作る
 $ echo LINUX_OVERRIDE_SRCDIR = (linux-saffronのパス) > local.mk
 ```
 **3.buildrootの設定と，システム構築**   
-カッコ内はお好みで．
+太字は最低限．それ以外はお好みで
 ```
 $ make qemu_x86_defconfig
 $ make menuconfig
@@ -49,14 +49,14 @@ $ make menuconfig
 	 Enable C++ support
    Kernel
          Kernel version > (Same as toolchain kernel headers)
-   （Target packages）
-         （Development tools）
-               （binutils）
-                     （binutils binaries）
-         （Hardware handling）
-               （kbd）
-         （Shell and utilities）
-               （file）
+   Target packages
+         Development tools
+               binutils
+                     binutils binaries
+         Hardware handling
+               kbd
+         Shell and utilities
+               file
 $ make
 ```
 **4.完成**  
