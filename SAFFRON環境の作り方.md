@@ -43,12 +43,12 @@ $ make menuconfig
   	 build pakages with debugging
 	 strip command for binaries on target > (none)
 	 gcc optimization level > (optimization level 0)
-	 prefer static libraries
+	 **prefer static libraries**
    Toolchain
-	 Kernel Headers (Linux 3.10.x kernel headers)
+	 **Kernel Headers (Linux 3.10.x kernel headers)**
 	 Enable C++ support
    Kernel
-         Kernel version > (Same as toolchain kernel headers)
+         **Kernel version > (Same as toolchain kernel headers)**
    Target packages
          Development tools
                binutils
