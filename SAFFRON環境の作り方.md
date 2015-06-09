@@ -35,7 +35,7 @@ buildrootのディレクトリ内に作る
 $ echo LINUX_OVERRIDE_SRCDIR = (linux-saffronのパス) > local.mk
 ```
 **3.buildrootの設定と，システム構築**   
-太字は最低限．それ以外はお好みで
+**prefer static libraries**，**Kernel Headers (Linux 3.10.x kernel headers)**，**Kernel version > (Same as toolchain kernel headers)**は必須の項目．後はお好み
 ```
 $ make qemu_x86_defconfig
 $ make menuconfig
@@ -43,12 +43,12 @@ $ make menuconfig
   	 build pakages with debugging
 	 strip command for binaries on target > (none)
 	 gcc optimization level > (optimization level 0)
-	 **prefer static libraries**
+	 prefer static libraries
    Toolchain
-	 **Kernel Headers (Linux 3.10.x kernel headers)**
+	 Kernel Headers (Linux 3.10.x kernel headers)
 	 Enable C++ support
    Kernel
-         **Kernel version > (Same as toolchain kernel headers)**
+         Kernel version > (Same as toolchain kernel headers)
    Target packages
          Development tools
                binutils
