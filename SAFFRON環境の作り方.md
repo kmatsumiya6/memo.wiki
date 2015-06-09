@@ -3,22 +3,22 @@ CentOS 7 64bit
 Developer tools インストール済
 
 ##QEMU-SAFFRONをビルドする
-1. SAFFRONのソースコードを毛利研究室のGitLabか研究室のメンバから入手
-2. 必要なパッケージをインストール
+**1.SAFFRONのソースコードを毛利研究室のGitLabか研究室のメンバから入手 ** 
+**2.必要なパッケージをインストール ** 
 ```
 # yum install zlib zlib-devel
 # yum install glib2 glib2-devel
 # yum install ncurses-devel
 # yum install SDL-devel
 ```
-3. QEMU-SAFFRONをビルドする
+**3.QEMU-SAFFRONをビルドする ** 
 ```
 # ./configure --target-list=i386-softmmu --disable-kvm --disable-vnc --disable-docs
 # make
 ```
 インストールはしなくておk
 ## Linux-SAFFRONをビルドする
-1. Linux-SAFFRONのコンフィグ
+**1.Linux-SAFFRONのコンフィグ  **
 Linux-SAFFRONはbuildrootを使ってビルドする．  
 **Buildroot-2014.08**を使う．  
 Linux-SAFFRONのディレクトリで以下を実行（saffronは元々オンになってると思うが，一応確認）
@@ -28,13 +28,13 @@ $ make menuconfig
    SAFFRON Extension
        SAFFRON Debug Extension
 ```
-2. buildrootのディレクトリにlocal.mkファイルを作成する．
+**2.buildrootのディレクトリにlocal.mkファイルを作成する．**  
 buildrootでビルドするlinuxのパスを記したファイルを作成する．
 buildrootのディレクトリ内に作る
 ```
 $ echo LINUX_OVERRIDE_SRCDIR = (linux-saffronのパス) > local.mk
 ```
-3. buildrootの設定と，システム構築
+**3.buildrootの設定と，システム構築 ** 
 カッコ内はお好みで．
 ```
 $ make qemu_x86_defconfig
@@ -59,7 +59,7 @@ $ make menuconfig
                （file）
 $ make
 ```
-4. 完成
+**4.完成  **
 ここまでで，SAFFRONの環境は整いました．
 以降は使い方やデバッグの方法を説明します
 
