@@ -17,7 +17,8 @@ Developer tools インストール済
 # make
 ```
 インストールはしなくておk
-4. Linux-SAFFRONのコンフィグ
+## Linux-SAFFRONをビルドする
+1. Linux-SAFFRONのコンフィグ
 Linux-SAFFRONはbuildrootを使ってビルドする．  
 **Buildroot-2014.08**を使う．  
 Linux-SAFFRONのディレクトリで以下を実行（saffronは元々オンになってると思うが，一応確認）
@@ -27,13 +28,13 @@ $ make menuconfig
    SAFFRON Extension
        SAFFRON Debug Extension
 ```
-5. buildrootのディレクトリにlocal.mkファイルを作成する．
+2. buildrootのディレクトリにlocal.mkファイルを作成する．
 buildrootでビルドするlinuxのパスを記したファイルを作成する．
 buildrootのディレクトリ内に作る
 ```
 $ echo LINUX_OVERRIDE_SRCDIR = (linux-saffronのパス) > local.mk
 ```
-6. buildrootの設定と，システム構築
+3. buildrootの設定と，システム構築
 カッコ内はお好みで．
 ```
 $ make qemu_x86_defconfig
@@ -58,11 +59,11 @@ $ make menuconfig
                （file）
 $ make
 ```
-7. 完成
+4. 完成
 ここまでで，SAFFRONの環境は整いました．
 以降は使い方やデバッグの方法を説明します
 
-8. Linux-SAFFRONをデバッグする．
+## Linux-SAFFRONをデバッグする．
 buildrootのディレクトリ内で以下を実行
 ```
 $ make linux-menuconfig
@@ -71,5 +72,4 @@ $ make linux-menuconfig
         Compile the kernel with debug info
 $ make
 ```
-
-9. QEMU-SAFFRONをデバッグする．
+## QEMU-SAFFRONをデバッグする．
