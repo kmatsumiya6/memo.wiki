@@ -5,6 +5,6 @@ kmatsumiyaの備忘録wiki
 [linuxのシグナル](linuxのシグナル)  
 [デバッグテクニック](デバッグテクニック)  
 [vimプラグインの説明](vimプラグインの説明)  
-[SAFFRON環境の作り方](SAFFRON環境の作り方)
-
+[SAFFRON環境の作り方](SAFFRON環境の作り方)  
+[CentOS関係](CentOS関係)
 ![256色パレット](https://raw.github.com/wiki/kmatsumiya6/memo/images/color256.png)
