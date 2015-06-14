@@ -64,7 +64,7 @@ $ make
 以降は使い方やデバッグの方法を説明します
 
 ## Linux-SAFFRONのシンボル情報を残す
-buildrootのディレクトリ内で以下を実行
+すでにビルド済みのlinuxがあると，buildrootのディレクトリ内で以下を実行できる．
 ```
 $ make linux-menuconfig
     Kernel Hacking
