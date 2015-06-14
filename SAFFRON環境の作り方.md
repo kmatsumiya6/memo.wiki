@@ -63,7 +63,7 @@ $ make
 ここまでで，SAFFRONの環境は整いました．
 以降は使い方やデバッグの方法を説明します
 
-## Linux-SAFFRONをデバッグする．
+## Linux-SAFFRONのシンボル情報を残す
 buildrootのディレクトリ内で以下を実行
 ```
 $ make linux-menuconfig
