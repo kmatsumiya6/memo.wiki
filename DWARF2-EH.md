@@ -2,6 +2,17 @@ C++の例外処理(unwind-dwarf2)
 ##構造体
 ### __cxa_refcounted_exception
 ### __cxa_exception
+### _Unwind_Exception
+__Unwind_RaiseExceptionに渡す引数の構造体
+```
+struct _Unwind_Exception
+{
+    _Unwind_Exception_Class exception_class;
+    _Unwind_Exception_Cleanup_Fn exception_cleanup;
+    _Unwind_Word private_1;
+    _Unwind_Word private_2;
+}
+```
 ### _Unwind_Context
 ```
 /* This is the register and unwind state for a particular frame.  This
@@ -87,6 +98,7 @@ typedef struct
 ##関数
 ### __cxa_throw
 ####概要
+throw構文によって最初に呼ばれる関数
 ####引数
 <dl>
 <dt></dt><dd></dd>
@@ -95,6 +107,16 @@ typedef struct
 ####解説
 
 ### __Unwind_RaiseException
+####概要
+__cxa_throw()から呼ばれる．（Unwwind-DWARFの場合これが呼ばれる）
+####引数
+<dl>
+<dt></dt><dd></dd>
+<dt></dt><dd></dd>
+</dl>
+####解説
+
+### _Unwind_RaiseException_Phase2
 ####概要
 ####引数
 <dl>
