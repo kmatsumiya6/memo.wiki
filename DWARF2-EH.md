@@ -4,6 +4,9 @@ C++の例外処理(unwind-dwarf2)
 ### __cxa_exception
 ### _Unwind_Context
 ```
+/* This is the register and unwind state for a particular frame.  This
+   provides the information necessary to unwind up past a frame and return
+   to its caller.  */
 struct _Unwind_Context
 {
   _Unwind_Context_Reg_Val reg[DWARF_FRAME_REGISTERS+1];
