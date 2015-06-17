@@ -1,4 +1,4 @@
-C++の例外処理について，DWARF-2の場合をまとめる．
+C++の例外処理(unwind-dwarf2)
 ##構造体
 ### __cxa_refcounted_exception
 ### __cxa_exception
