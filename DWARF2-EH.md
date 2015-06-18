@@ -7,7 +7,7 @@ C++の例外処理(unwind-dwarf2)
 例外がthrowされると，スタックを巻き戻るが，どのスタックフレームでcatchするかを知るためにpersonalityというサブルーチンをつかう．
 
 ##構造体
-### __cxa_refcounted_exception
+### __cxa_exception
 ```
 // A primary C++ exception object consists of a header, which is a wrapper
 // around an unwind object header with additional C++ specific information,
@@ -51,6 +51,7 @@ struct __cxa_exception
   _Unwind_Exception unwindHeader;
 };
 ```
+### __cxa_refcounted_exception
 struct __cxa_refcounted_exception
 {
    // Manage this header.
