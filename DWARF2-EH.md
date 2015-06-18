@@ -15,7 +15,7 @@ struct _Unwind_Exception
 ```
 ### _Unwind_Context
 DWARF2の情報を格納する構造体． _Unwind_RaiseException()内で使われる．
-DWARF2は仮想のレジスタを18個持つ．この中に，リターンアドレスを格納するレジスタ(reg[8]で参照）と，CFAを格納するレジスタ(reg[])がある．
+DWARF2は仮想のレジスタを18個持つ．この中に，リターンアドレスを格納するレジスタ(reg[8]で参照）と，CFAのオフセット計算に用いる値（ヨクワカラン）を格納するレジスタ(reg[])がある．
 
 ```
 /* This is the register and unwind state for a particular frame.  This
@@ -41,6 +41,8 @@ struct _Unwind_Context
 };
 ```
 ### _Unwind_FrameState
+CIE(Common Information Entry)とFDE(Frame Description Entry)で決まるフレームの状態を格納する構造体．  
+cfa_regメンバとretaddr_columnメンバがDWARF2の仮想レジスタのそれぞれのインデックスになっている．cfa_offsetメンバと仮想レジスタのcfaの値からCFAのアドレスを求める
 ```
 /* The result of interpreting the frame unwind info for a frame.
    This is all symbolic at this point, as none of the values can
@@ -121,6 +123,7 @@ __cxa_throw()から呼ばれる．（Unwwind-DWARFの場合これが呼ばれる
 
 ### _Unwind_RaiseException_Phase2
 ####概要
+ハンドラの探索が終わった後に呼ばれる関数．ここで_Unwind_Context型の内容を書き換える処理を行う
 ####引数
 <dl>
 <dt></dt><dd></dd>
