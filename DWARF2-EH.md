@@ -7,13 +7,16 @@ __Unwind_RaiseExceptionに渡す引数の構造体
 ```
 struct _Unwind_Exception
 {
-    _Unwind_Exception_Class exception_class;
+    _Unwind_Exception_Class exception_class; //unsigned long long
     _Unwind_Exception_Cleanup_Fn exception_cleanup;
     _Unwind_Word private_1;
     _Unwind_Word private_2;
 }
 ```
 ### _Unwind_Context
+DWARF2の情報を格納する構造体． _Unwind_RaiseException()内で使われる．
+DWARF2は仮想のレジスタを18個持つ．この中に，リターンアドレスを格納するレジスタ(reg[8]で参照）と，CFAを格納するレジスタ(reg[])がある．
+
 ```
 /* This is the register and unwind state for a particular frame.  This
    provides the information necessary to unwind up past a frame and return
@@ -106,7 +109,7 @@ throw構文によって最初に呼ばれる関数
 </dl>
 ####解説
 
-### __Unwind_RaiseException
+### _Unwind_RaiseException
 ####概要
 __cxa_throw()から呼ばれる．（Unwwind-DWARFの場合これが呼ばれる）
 ####引数
