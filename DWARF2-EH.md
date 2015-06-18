@@ -1,9 +1,23 @@
 C++の例外処理(unwind-dwarf2)  
 [よくわからん文献](http://mentorembedded.github.io/cxx-abi/exceptions.pdf)  
 [Itanium C++ ABI](http://mentorembedded.github.io/cxx-abi/abi-eh.html)  
-[日本語文献](https://www.jinmei.org/blog/2009/06/18/1602)
+[日本語文献](https://www.jinmei.org/blog/2009/06/18/1602)  
+[Dwarf WIKI](http://wiki.dwarfstd.org/index.php?title=Exception_Handling)
+##説明
+例外がthrowされると，スタックを巻き戻るが，どのスタックフレームでcatchするかを知るためにpersonalityというサブルーチンをつかう．
+
 ##構造体
 ### __cxa_refcounted_exception
+```
+```
+struct __cxa_refcounted_exception
+{
+   // Manage this header.
+   _Atomic_word referenceCount;
+   // __cxa_exception must be last, and no padding can be after it.
+   __cxa_exception exc;
+ };
+```
 ### __cxa_exception
 ### _Unwind_Exception
 __Unwind_RaiseExceptionに渡す引数の構造体
