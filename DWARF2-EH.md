@@ -52,6 +52,7 @@ struct __cxa_exception
 };
 ```
 ### __cxa_refcounted_exception
+```
 struct __cxa_refcounted_exception
 {
    // Manage this header.
@@ -60,7 +61,6 @@ struct __cxa_refcounted_exception
    __cxa_exception exc;
  };
 ```
-### __cxa_exception
 ### _Unwind_Exception
 __Unwind_RaiseExceptionに渡す引数の構造体
 ```
