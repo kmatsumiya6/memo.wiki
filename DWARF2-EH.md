@@ -1,4 +1,7 @@
-C++の例外処理(unwind-dwarf2)
+C++の例外処理(unwind-dwarf2)  
+[よくわからん文献](http://mentorembedded.github.io/cxx-abi/exceptions.pdf)  
+[Itanium C++ ABI](http://mentorembedded.github.io/cxx-abi/abi-eh.html)  
+[日本語文献](https://www.jinmei.org/blog/2009/06/18/1602)
 ##構造体
 ### __cxa_refcounted_exception
 ### __cxa_exception
@@ -94,7 +97,7 @@ typedef struct
   _Unwind_Word code_align;
   _Unwind_Word retaddr_column;
   unsigned char fde_encoding;
-  unsigned char lsda_encoding;
+  unsigned char lsda_encodinhttp://mentorembedded.github.io/cxx-abi/exceptions.pdfg;
   unsigned char saw_z;
   unsigned char signal_frame;
   void *eh_ptr;
@@ -124,6 +127,7 @@ __cxa_throw()から呼ばれる．（Unwwind-DWARFの場合これが呼ばれる
 ### _Unwind_RaiseException_Phase2
 ####概要
 ハンドラの探索が終わった後に呼ばれる関数．ここで_Unwind_Context型の内容を書き換える処理を行う
+
 ####引数
 <dl>
 <dt></dt><dd></dd>
