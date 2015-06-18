@@ -1,13 +1,19 @@
 C++の例外処理(unwind-dwarf2)  
-[よくわからん文献](http://mentorembedded.github.io/cxx-abi/exceptions.pdf)  
+[dwarfの英語文献](http://mentorembedded.github.io/cxx-abi/exceptions.pdf)  
 [Itanium C++ ABI](http://mentorembedded.github.io/cxx-abi/abi-eh.html)  
-[日本語文献](https://www.jinmei.org/blog/2009/06/18/1602)  
-[Dwarf WIKI](http://wiki.dwarfstd.org/index.php?title=Exception_Handling)
-##説明
-例外がthrowされると，スタックを巻き戻るが，どのスタックフレームでcatchするかを知るためにpersonalityというサブルーチンをつかう．
+[execptionの日本語解説](https://www.jinmei.org/blog/2009/06/18/1602)  
+[Dwarf WIKI](http://wiki.dwarfstd.org/index.php?title=Exception_Handling)  
+[dwarfの日本語文献](http://osdn.jp/projects/drdeamon64/wiki/DWARFファイルフォーマット)
+[dwarfの英語ブログ文献](http://ucla.jamesyxu.com/?p=231)
+##アンワインド処理
+例外がthrowされると，スタックを巻き戻るが，どのスタックフレームでcatchするかを知るためにpersonalityというサブルーチンをつかう．  
+フェーズ1：_UA_SEARCH_PHASEフラグをオンにして，personalityを繰り返し呼び出す  
+フェーズ2：ハンドラが見つからなかったら，terminate()を実行するが，見つかったら，cleanupフェーズへ移行する（デストラクタによる後処理）．再度，personalityを今度は_UA_CLEANUP_PHASEフラグをオンにして繰り返し呼び出す．ハンドラのあるフレームが見つかったら，レジスタの状態を復帰して，landing padへ制御を移す．  
+
 
 ##構造体
 ### __cxa_exception
+例外オブジェクト．例外ヘッダーも含んでる．(_Unwind_Exception型)
 ```
 // A primary C++ exception object consists of a header, which is a wrapper
 // around an unwind object header with additional C++ specific information,
@@ -62,19 +68,19 @@ struct __cxa_refcounted_exception
  };
 ```
 ### _Unwind_Exception
-__Unwind_RaiseExceptionに渡す引数の構造体
+例外のヘッダ．__Unwind_RaiseExceptionに渡す引数の構造体．メンバはダブルワードになってる．
 ```
 struct _Unwind_Exception
 {
-    _Unwind_Exception_Class exception_class; //unsigned long long
-    _Unwind_Exception_Cleanup_Fn exception_cleanup;
-    _Unwind_Word private_1;
+    _Unwind_Exception_Class exception_class; //personalityが例外の種類判別するため．上位4バイトでベンダー．下位4バイトで言語の種類
+    _Unwind_Exception_Cleanup_Fn exception_cleanup; //JAVAの例外をC++でキャッチするみたいな場合とかに，例外オブジェクトを破棄するため
+    _Unwind_Word private_1; //personalityはこれ使っちゃダメ．
     _Unwind_Word private_2;
 }
 ```
 ### _Unwind_Context
-DWARF2の情報を格納する構造体． _Unwind_RaiseException()内で使われる．
-DWARF2は仮想のレジスタを18個持つ．この中に，リターンアドレスを格納するレジスタ(reg[8]で参照）と，CFAのオフセット計算に用いる値（ヨクワカラン）を格納するレジスタ(reg[])がある．
+DWARF2の情報を格納する構造体． _Unwind_RaiseException()内で，アンワインドの処理のループ処理で使われる．
+DWARF2は仮想のレジスタを18個持つ．この中に，リターンアドレスを格納するレジスタ(reg[8]で参照）と，CFAのオフセット計算に用いる値（ヨクワカラン）を格納するレジスタ(reg[4(たしか）])がある．
 
 ```
 /* This is the register and unwind state for a particular frame.  This
@@ -162,7 +168,7 @@ typedef struct
 ##関数
 ### __cxa_throw
 ####概要
-throw構文によって最初に呼ばれる関数
+throw構文によって最初に呼ばれる関数http://osdn.jp/projects/drdeamon64/wiki/DWARF%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%83%95%E3%82%A9%E3%83%BC%E3%83%9E%E3%83%83%E3%83%88
 ####引数
 <dl>
 <dt></dt><dd></dd>
@@ -172,7 +178,8 @@ throw構文によって最初に呼ばれる関数
 
 ### _Unwind_RaiseException
 ####概要
-__cxa_throw()から呼ばれる．（Unwwind-DWARFの場合これが呼ばれる）
+__cxa_throw()から呼ばれる．（Unwwind-DWARFの場合これが呼ばれる）．例外オブジェクトが_Unwind_Exception型で渡される．この関数はハンドラが見つからないとかじゃない限りはリターンしない．
+
 ####引数
 <dl>
 <dt></dt><dd></dd>
