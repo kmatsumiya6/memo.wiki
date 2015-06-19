@@ -12,6 +12,8 @@ C++の例外処理(unwind-dwarf2)
 ##personality
 _UA_SEARCH_PHASE:現在のフレームがハンドラを持つかチェックし，持つなら_URC_HANDLER_FOUNDを返す　　
 _UA_CLEANUP_PHASE：クリーンアップ処理を行う．IPを含むレジスタ郡をlanding padに制御を移すためにセットする．そして， _URC_INSTALL_CONTEXTを返す．
+## throwの処理
+__cxa_allocate_exception関数で例外オブジェクトを生成し，__cxa_throw関数で例外を投げる．__cxa_throwはリターンしない．
 
 ##構造体
 ### __cxa_exception
@@ -170,7 +172,7 @@ typedef struct
 ##関数
 ### __cxa_throw
 ####概要
-throw構文によって最初に呼ばれる関数http://osdn.jp/projects/drdeamon64/wiki/DWARF%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%83%95%E3%82%A9%E3%83%BC%E3%83%9E%E3%83%83%E3%83%88
+throw構文によって最初に呼ばれる関数．リターンしない．例外オブジェクトから例外ヘッダを取り出す．unexpected_handler，terminate_handler，tinfo，destを保存．exception_classメンバをセット．uncaught_exceptionフラグをインクリメント．最後に_Unwind_RaiseExceptionを呼ぶ．
 ####引数
 <dl>
 <dt></dt><dd></dd>
