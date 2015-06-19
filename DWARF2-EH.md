@@ -3,8 +3,8 @@ C++の例外処理(unwind-dwarf2)
 [Itanium C++ ABI](http://mentorembedded.github.io/cxx-abi/abi-eh.html)  
 [execptionの日本語解説](https://www.jinmei.org/blog/2009/06/18/1602)  
 [Dwarf WIKI](http://wiki.dwarfstd.org/index.php?title=Exception_Handling)  
-[dwarfの日本語文献](http://osdn.jp/projects/drdeamon64/wiki/DWARFファイルフォーマット)
-[dwarfの英語ブログ文献](http://ucla.jamesyxu.com/?p=231)
+[dwarfの日本語文献](http://osdn.jp/projects/drdeamon64/wiki/DWARFファイルフォーマット)  
+[dwarfの英語ブログ文献](http://ucla.jamesyxu.com/?p=231)  
 [exceptionについて書いた英語論文](https://www.usenix.org/legacy/event/woot11/tech/final_files/Oakley.pdf)
 ##アンワインド処理
 例外がthrowされると，スタックを巻き戻るが，どのスタックフレームでcatchするかを知るためにpersonalityというサブルーチンをつかう．  
