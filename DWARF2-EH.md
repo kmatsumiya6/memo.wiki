@@ -9,7 +9,9 @@ C++の例外処理(unwind-dwarf2)
 例外がthrowされると，スタックを巻き戻るが，どのスタックフレームでcatchするかを知るためにpersonalityというサブルーチンをつかう．  
 フェーズ1：_UA_SEARCH_PHASEフラグをオンにして，personalityを繰り返し呼び出す  
 フェーズ2：ハンドラが見つからなかったら，terminate()を実行するが，見つかったら，cleanupフェーズへ移行する（デストラクタによる後処理）．再度，personalityを今度は_UA_CLEANUP_PHASEフラグをオンにして繰り返し呼び出す．ハンドラのあるフレームが見つかったら，レジスタの状態を復帰して，landing padへ制御を移す．  
-
+##personality
+_UA_SEARCH_PHASE:現在のフレームがハンドラを持つかチェックし，持つなら_URC_HANDLER_FOUNDを返す　　
+_UA_CLEANUP_PHASE：クリーンアップ処理を行う．IPを含むレジスタ郡をlanding padに制御を移すためにセットする．そして， _URC_INSTALL_CONTEXTを返す．
 
 ##構造体
 ### __cxa_exception
@@ -191,6 +193,14 @@ __cxa_throw()から呼ばれる．（Unwwind-DWARFの場合これが呼ばれる
 ####概要
 ハンドラの探索が終わった後に呼ばれる関数．ここで_Unwind_Context型の内容を書き換える処理を行う
 
+### _Unwind_Resume
+####概要
+####引数
+<dl>
+<dt></dt><dd></dd>
+<dt></dt><dd></dd>
+</dl>
+####解説
 ####引数
 <dl>
 <dt></dt><dd></dd>
