@@ -23,6 +23,7 @@ __cxa_allocate_exception関数で例外オブジェクトを生成し，__cxa_th
 ##構造体
 ### __cxa_exception
 例外オブジェクト．例外ヘッダーも含んでる．(_Unwind_Exception型)
+personalityでlanguageSpecificDataとcatchTempを参照することで，lsdaとlanding_padの情報を得る．
 ```
 // A primary C++ exception object consists of a header, which is a wrapper
 // around an unwind object header with additional C++ specific information,
