@@ -19,7 +19,8 @@ Phase2でcontextのリターンアドレスをlanding padに書き換える．�
 restore_caught_exception関数で__cxa_exception型の例外オブジェクトを復帰する．lsdaやlanding_padの情報を得る．
 ## throwの処理
 __cxa_allocate_exception関数で例外オブジェクトを生成し，__cxa_throw関数で例外を投げる．__cxa_throwはリターンしない．
-
+##例外処理のフロー
+throw文 -> __cxa_allocate_exception, __cxa_throw -> _Unwind_RaiseException ->uw_init_context, for( uw_frame_state_for, personality, uw_update_context) =>personality ->_Unwind_GetLanguageSpecificData(context), get_object_from_ue(ue_header)->_Unwind_RaiseException_Phase2->for(uw_frame_state_for, personality, uw_update_context) =>personality-> restore_caught_exception(ue_header,handler_switch_value,langage_specific_data, landing_pad), _Unwind_SetIP(context, landing_pad)->uw_install_context_1-> for(memcpy), _Unwind_GetGRPtr-> __builtin_frob_return_addr((TARGET)->ra), __builtin_eh_return(offset, handler) 
 ##構造体
 ### __cxa_exception
 例外オブジェクト．例外ヘッダーも含んでる．(_Unwind_Exception型)
