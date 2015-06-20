@@ -13,7 +13,9 @@ C++の例外処理(unwind-dwarf2)
 フェーズ2：ハンドラが見つからなかったら，terminate()を実行するが，見つかったら，cleanupフェーズへ移行する（デストラクタによる後処理）．再度，personalityを今度は_UA_CLEANUP_PHASEフラグをオンにして繰り返し呼び出す．ハンドラのあるフレームが見つかったら，レジスタの状態を復帰して，landing padへ制御を移す．  
 ##personality
 _UA_SEARCH_PHASE:現在のフレームがハンドラを持つかチェックし，持つなら_URC_HANDLER_FOUNDを返す　　
-_UA_CLEANUP_PHASE：クリーンアップ処理を行う．IPを含むレジスタ郡をlanding padに制御を移すためにセットする．そして， _URC_INSTALL_CONTEXTを返す．
+_UA_CLEANUP_PHASE：クリーンアップ処理を行う．IPを含むレジスタ郡をlanding padに制御を移すためにセットする．そして， _URC_INSTALL_CONTEXTを返す．  
+_Unwind_GetLanguageSpecificData(context)によって，LSDAを得る．  
+Phase2でcontextのリターンアドレスをlanding padに書き換える．（_Unwind_SetIP(context,landing_pad)によって行う）
 ## throwの処理
 __cxa_allocate_exception関数で例外オブジェクトを生成し，__cxa_throw関数で例外を投げる．__cxa_throwはリターンしない．
 
@@ -185,7 +187,7 @@ throw構文によって最初に呼ばれる関数．リターンしない．例
 ### _Unwind_RaiseException
 ####概要
 __cxa_throw()から呼ばれる．（Unwind-DWARFの場合これが呼ばれる）．例外オブジェクトが_Unwind_Exception型で渡される．この関数はハンドラが見つからないとかじゃない限りはリターンしない．
-
+ループ処理は，まずfsを更新，その帰り値をもとにアンワインド処理を進めて，最後にコンテキストを更新．つまり，コンテキストはfsよりひとつ前の状態を指している．
 ####引数
 <dl>
 <dt></dt><dd></dd>
@@ -202,10 +204,28 @@ __cxa_throw()から呼ばれる．（Unwind-DWARFの場合これが呼ばれる�
 <dt>void *outer_ra</dt><dd>トップスタックのリターンアドレス</dd>
 </dl>
 ####解説
+###uw_frame_state_for
+####概要
+contextを与え，FDEを検索し，FrameStateを更新する．  
+####引数
+<dl>
+<dt>_Unwind_Context</dt><dd></dd>
+<dt>_Unwind_FrameState</dt><dd></dd>
+</dl>
+####解説
+コンテキストに保存された，リターンアドレスとコンテキストのbasesメンバからFDEを取得．  
+FDEからCIEを取得．context,cie,fsから命令列を取得．cfa命令を実行する．
 ### _Unwind_RaiseException_Phase2
 ####概要
 ハンドラの探索が終わった後に呼ばれる関数．ここで_Unwind_Context型の内容を書き換える処理を行う
-
+### uw_install_context_1
+####概要
+####引数
+<dl>
+<dt>_Unwind_Context *current</dt><dd>RaiseExceptionのフレームのコンテキスト</dd>
+<dt>_Unwind_Context *target</dt><dd>書き換え先のフレーム(funcA)ただし，リターンアドレスはlanding pad</dd>
+</dl>
+####解説
 ### _Unwind_Resume
 ####概要
 ####引数
