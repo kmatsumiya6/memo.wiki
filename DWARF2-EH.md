@@ -183,7 +183,7 @@ throw構文によって最初に呼ばれる関数．リターンしない．例
 
 ### _Unwind_RaiseException
 ####概要
-__cxa_throw()から呼ばれる．（Unwwind-DWARFの場合これが呼ばれる）．例外オブジェクトが_Unwind_Exception型で渡される．この関数はハンドラが見つからないとかじゃない限りはリターンしない．
+__cxa_throw()から呼ばれる．（Unwind-DWARFの場合これが呼ばれる）．例外オブジェクトが_Unwind_Exception型で渡される．この関数はハンドラが見つからないとかじゃない限りはリターンしない．
 
 ####引数
 <dl>
@@ -191,7 +191,16 @@ __cxa_throw()から呼ばれる．（Unwwind-DWARFの場合これが呼ばれる
 <dt></dt><dd></dd>
 </dl>
 ####解説
-
+###uw_init_context_1
+####概要
+最上位のスタックのコンテキストを初期化する．有効なレジスタはリターンアドレスとCFAの２つ．第２引数以降は組み込み関数で取得する．
+####引数
+<dl>
+<dt>_Unwind_Context</dt><dd>空のコンテキスト</dd>
+<dt>void *outer_cfa</dt><dd>dwarfから取得したcfa</dd>
+<dt>void *outer_ra</dt><dd>トップスタックのリターンアドレス</dd>
+</dl>
+####解説
 ### _Unwind_RaiseException_Phase2
 ####概要
 ハンドラの探索が終わった後に呼ばれる関数．ここで_Unwind_Context型の内容を書き換える処理を行う
