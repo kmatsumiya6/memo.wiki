@@ -15,7 +15,8 @@ C++の例外処理(unwind-dwarf2)
 _UA_SEARCH_PHASE:現在のフレームがハンドラを持つかチェックし，持つなら_URC_HANDLER_FOUNDを返す　　
 _UA_CLEANUP_PHASE：クリーンアップ処理を行う．IPを含むレジスタ郡をlanding padに制御を移すためにセットする．そして， _URC_INSTALL_CONTEXTを返す．  
 _Unwind_GetLanguageSpecificData(context)によって，LSDAを得る．  
-Phase2でcontextのリターンアドレスをlanding padに書き換える．（_Unwind_SetIP(context,landing_pad)によって行う）
+Phase2でcontextのリターンアドレスをlanding padに書き換える．（_Unwind_SetIP(context,landing_pad)によって行う）  
+restore_caught_exception関数で__cxa_exception型の例外オブジェクトを復帰する．lsdaやlanding_padの情報を得る．
 ## throwの処理
 __cxa_allocate_exception関数で例外オブジェクトを生成し，__cxa_throw関数で例外を投げる．__cxa_throwはリターンしない．
 
