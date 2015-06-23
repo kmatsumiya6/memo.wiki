@@ -8,7 +8,7 @@ C++の例外処理(unwind-dwarf2)
 [exceptionについて書いた英語論文](https://www.usenix.org/legacy/event/woot11/tech/final_files/Oakley.pdf)  
 [gccのリファレンス．図つき](http://fossies.org/dox/glibc-2.21)  
 [GCC実装について英語ブログ](http://www.airs.com/blog/archives/460)
-[DWARFの公式](http://dwarfstd.org/)
+[DWARFの公式](http://dwarfstd.org/)  
 ##アンワインド処理
 例外がthrowされると，スタックを巻き戻るが，どのスタックフレームでcatchするかを知るためにpersonalityというサブルーチンをつかう．  
 フェーズ1：_UA_SEARCH_PHASEフラグをオンにして，personalityを繰り返し呼び出す  
