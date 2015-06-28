@@ -1,5 +1,5 @@
 C++の例外処理(unwind-dwarf2)  
-[dwarfの英語文献](http://mentorembedded.github.io/cxx-abi/exceptions.pdf)  
+[Exeption Handling Tableの英語文献](http://mentorembedded.github.io/cxx-abi/exceptions.pdf)  
 [Itanium C++ ABI](http://mentorembedded.github.io/cxx-abi/abi-eh.html)  
 [execptionの日本語解説](https://www.jinmei.org/blog/2009/06/18/1602)  
 [Dwarf WIKI](http://wiki.dwarfstd.org/index.php?title=Exception_Handling)  
