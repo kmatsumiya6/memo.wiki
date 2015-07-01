@@ -29,6 +29,18 @@ __cxa_allocate_exception関数で例外オブジェクトを生成し，__cxa_th
 ##例外処理のフロー
 throw文 -> __cxa_allocate_exception, __cxa_throw -> _Unwind_RaiseException ->uw_init_context, for( uw_frame_state_for, personality, uw_update_context) =>personality ->_Unwind_GetLanguageSpecificData(context), get_object_from_ue(ue_header)->_Unwind_RaiseException_Phase2->for(uw_frame_state_for, personality, uw_update_context) =>personality-> restore_caught_exception(ue_header,handler_switch_value,langage_specific_data, landing_pad), _Unwind_SetIP(context, landing_pad)->uw_install_context_1-> for(memcpy), _Unwind_GetGRPtr-> __builtin_frob_return_addr((TARGET)->ra), __builtin_eh_return(offset, handler) 
 ##構造体
+### __cxa_eh_globals
+```
+// Each thread in a C++ program has access to a __cxa_eh_globals object.
+struct __cxa_eh_globals
+{
+  __cxa_exception *caughtExceptions;
+  unsigned int uncaughtExceptions;
+#ifdef __ARM_EABI_UNWINDER__
+  __cxa_exception* propagatingExceptions;
+#endif
+};
+```
 ### __cxa_exception
 例外オブジェクト．例外ヘッダーも含んでる．(_Unwind_Exception型)
 personalityでlanguageSpecificDataとcatchTempを参照することで，lsdaとlanding_padの情報を得る．
