@@ -34,13 +34,17 @@ throw文 -> __cxa_allocate_exception, __cxa_throw -> _Unwind_RaiseException ->uw
 // Each thread in a C++ program has access to a __cxa_eh_globals object.
 struct __cxa_eh_globals
 {
-  __cxa_exception *caughtExceptions;
-  unsigned int uncaughtExceptions;
+  __cxa_exception *caughtExceptions;  //アクティブな例外のリスト
+  unsigned int uncaughtExceptions;  //キャッチされていない例外数．
 #ifdef __ARM_EABI_UNWINDER__
   __cxa_exception* propagatingExceptions;
 #endif
 };
 ```
+<dl>
+<dt>caughtExceptions</dt><dd>アクティブな例外のリスト．例外ヘッダのnextfieldメンバで次の例外を参照する</dd>
+<dt>uncaughtExceptions</dt><dd>__cxa_throw時にインクリ，__cxa_begin_catch時にデクリメ．uncaught_exceptionsで使われる</dd>
+</dl>
 ### __cxa_exception
 例外オブジェクト．例外ヘッダーも含んでる．(_Unwind_Exception型)
 personalityでlanguageSpecificDataとcatchTempを参照することで，lsdaとlanding_padの情報を得る．
