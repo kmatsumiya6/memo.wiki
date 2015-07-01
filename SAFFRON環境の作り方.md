@@ -73,3 +73,5 @@ $ make linux-menuconfig
 $ make
 ```
 ## QEMU-SAFFRONをデバッグする．
+## ASLR無効化
+QEMU起動時にカーネルのコマンドラインオプションに`norandmaps=0`を追加する．
