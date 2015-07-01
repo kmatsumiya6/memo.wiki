@@ -74,4 +74,6 @@ $ make
 ```
 ## QEMU-SAFFRONをデバッグする．
 ## ASLR無効化
-QEMU起動時にカーネルのコマンドラインオプションに`norandmaps=0`を追加する．
+QEMU起動時にカーネルのコマンドラインオプションに`norandmaps=0`を追加する．  
+ちなみにブート時のパラメータは次のURLに全部のってる
+[コマンドラインオプション一覧](https://www.kernel.org/doc/Documentation/kernel-parameters.txt)
