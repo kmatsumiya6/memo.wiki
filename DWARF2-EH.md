@@ -11,6 +11,7 @@ C++の例外処理(unwind-dwarf2)
 [DWARFの公式](http://dwarfstd.org/)  
 [インテルの例外処理に関するマニュアル](http://www-users.cs.umn.edu/~chenh/Intel_software_convention_and_runtime_architecture_guide.pdf)  
 [DWARFについて英語スライド](http://www.slideshare.net/hackitoergosum/hes2011-james-oakley-and-sergey-bratusexploitingthehardworkingdwarf)
+[g++ Exception Handling](http://www.codeproject.com/Articles/2126/How-a-C-compiler-implements-exception-handling)
 
 ##アンワインド処理
 例外がthrowされると，スタックを巻き戻るが，どのスタックフレームでcatchするかを知るためにpersonalityというサブルーチンをつかう．  
@@ -28,6 +29,10 @@ LSDAを解釈して，例外ハンドラのマッチングする？
 __cxa_allocate_exception関数で例外オブジェクトを生成し，__cxa_throw関数で例外を投げる．__cxa_throwはリターンしない．
 ##例外処理のフロー
 throw文 -> __cxa_allocate_exception, __cxa_throw -> _Unwind_RaiseException ->uw_init_context, for( uw_frame_state_for, personality, uw_update_context) =>personality ->_Unwind_GetLanguageSpecificData(context), get_object_from_ue(ue_header)->_Unwind_RaiseException_Phase2->for(uw_frame_state_for, personality, uw_update_context) =>personality-> restore_caught_exception(ue_header,handler_switch_value,langage_specific_data, landing_pad), _Unwind_SetIP(context, landing_pad)->uw_install_context_1-> for(memcpy), _Unwind_GetGRPtr-> __builtin_frob_return_addr((TARGET)->ra), __builtin_eh_return(offset, handler) 
+
+## frame_dummyについて
+__register_frame_infoこれを呼ぶための引数をセットする．例外処理の際にアンワインドスタックフレームをセットするために必要．
+
 ##構造体
 ### __cxa_eh_globals
 基本的にスレッド毎に保持する．caughtExceptionsは現在のスレッドで投げて，キャッチされる例外のリストで，uncaughtExceptionsは投げて，まだキャッチされてない例外の数．
