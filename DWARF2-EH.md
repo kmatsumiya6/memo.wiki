@@ -201,6 +201,34 @@ typedef struct
   void *eh_ptr;
 } _Unwind_FrameState;
 ```
+
+### dwarf_cie
+Common Information Elementの略．
+最初の一部のメンバだけがある
+```
+/* The first few fields of a CIE.  The CIE_id field is 0 for a CIE,
+   to distinguish it from a valid FDE.  FDEs are aligned to an addressing
+   unit boundary, but the fields within are unaligned.  */
+struct dwarf_cie
+{
+  uword length;
+  sword CIE_id;
+  ubyte version;
+  unsigned char augmentation[];
+} __attribute__ ((packed, aligned (__alignof__ (void *))));
+```
+### dwarf_fde
+Frame Descriptor Elementの略
+最初の一部のメンバだけがある．
+```
+/* The first few fields of an FDE.  */
+struct dwarf_fde
+{
+  uword length;
+  sword CIE_delta;
+  unsigned char pc_begin[];
+} __attribute__ ((packed, aligned (__alignof__ (void *))));
+```
 ##関数
 ### __cxa_throw
 ####概要
@@ -224,7 +252,8 @@ __cxa_throw()から呼ばれる．（Unwind-DWARFの場合これが呼ばれる�
 ####解説
 ###uw_init_context_1
 ####概要
-最上位のスタックのコンテキストを初期化する．有効なレジスタはリターンアドレスとCFAの２つ．第２引数以降は組み込み関数で取得する.
+最上位のスタックのコンテキストを初期化する．有効なレジスタはリターンアドレスとCFAの２つ．第２引数以降は組み込み関数で取得する.  
+
 ####引数
 <dl>
 <dt>_Unwind_Context</dt><dd>空のコンテキスト</dd>
@@ -234,11 +263,12 @@ __cxa_throw()から呼ばれる．（Unwind-DWARFの場合これが呼ばれる�
 ####解説
 ###uw_frame_state_for
 ####概要
-contextを与え，FDEを検索し，FrameStateを更新する．  
+contextを与え，呼び出し元のFDEを検索し，それをデコードしてFrameStateを更新する．  contextのargs_sizeとlsda membersメンバも更新する．（呼び出し元のフレーム情報になる）  
+_Unwind_Reason_Code型を返す．
 ####引数
 <dl>
-<dt>_Unwind_Context</dt><dd></dd>
-<dt>_Unwind_FrameState</dt><dd></dd>
+<dt>_Unwind_Context *context</dt><dd></dd>
+<dt>_Unwind_FrameState *fs</dt><dd></dd>
 </dl>
 ####解説
 コンテキストに保存された，リターンアドレスとコンテキストのbasesメンバからFDEを取得．  
