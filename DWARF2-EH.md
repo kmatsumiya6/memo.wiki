@@ -146,6 +146,10 @@ struct _Unwind_Context
   char by_value[DWARF_FRAME_REGISTERS+1];
 };
 ```
+<dl>
+<dt></dt><dd></dd>
+<dt></dt><dd></dd>
+</dl>
 ### _Unwind_FrameState
 呼び出し元のFDEを示す．
 CIE(Common Information Entry)とFDE(Frame Description Entry)で決まるフレームの状態を格納する構造体．  
