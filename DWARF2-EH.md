@@ -34,7 +34,7 @@ __register_frame_infoこれを呼ぶための引数をセットする．例外�
 
 ##構造体
 ### __cxa_eh_globals
-基本的にスレッド毎に保持する．caughtExceptionsは現在のスレッドで投げて，キャッチされる例外のリストで，uncaughtExceptionsは投げて，まだキャッチされてない例外の数．
+各スレッドはこのオブジェクトにアクセスできる（グローバルオブジェクト）．caughtExceptionsは現在のスレッドで投げて，キャッチされる例外のリストで，uncaughtExceptionsは投げて，まだキャッチされてない例外の数．
 ```
 // Each thread in a C++ program has access to a __cxa_eh_globals object.
 struct __cxa_eh_globals
