@@ -246,8 +246,9 @@ struct dwarf_fde
 throw構文によって最初に呼ばれる関数．リターンしない．例外オブジェクトから例外ヘッダを取り出す．unexpected_handler，terminate_handler，tinfo，destを保存．exception_classメンバをセット．uncaught_exceptionフラグをインクリメント．最後に_Unwind_RaiseExceptionを呼ぶ．
 ####引数
 <dl>
-<dt></dt><dd></dd>
-<dt></dt><dd></dd>
+<dt>void *obj</dt><dd>投げたオブジェクトのアドレス．</dd>
+<dt>type_info *tinfo</dt><dd>型情報</dd>
+<dt>void(*dest)(void*)</dt><dd>最終的にオブジェクトを破棄するデストラクタのポインタ</dd>
 </dl>
 ####解説
 
