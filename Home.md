@@ -8,7 +8,7 @@ kmatsumiyaの備忘録wiki
 [SAFFRON環境の作り方](SAFFRON環境の作り方)  
 [CentOS関係](CentOS関係)  
 [例外処理（DWARF2 EH）](DWARF2 EH)  
-[DWARF2まとめ](DWARF2)  
+[例外処理(SJLJ)](SJLJ)
 外部リンク  
 [インラインアセンブラの書き方](http://7ujm.net/linux/asm.html)
 ![256色パレット](https://raw.github.com/wiki/kmatsumiya6/memo/images/color256.png)
