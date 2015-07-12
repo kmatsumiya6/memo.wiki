@@ -14,7 +14,8 @@ C++の例外処理(unwind-dwarf2)
 [DWARFについて英語スライド](http://www.slideshare.net/hackitoergosum/hes2011-james-oakley-and-sergey-bratusexploitingthehardworkingdwarf)  
 [DWARF公式ドキュメント](http://dwarfstd.org/doc/dwarf-2.0.0.pdf)  
 [.eh_frameとかのセクションについて](http://refspecs.linuxfoundation.org/LSB_3.0.0/LSB-Core-generic/LSB-Core-generic/ehframechpt.html)  
-[Exception Handling in IA64(WIESS Paper)](https://www.usenix.org/legacy/publications/library/proceedings/osdi2000/wiess2000/full_papers/dinechin/dinechin_html/index.html)
+[Exception Handling in IA64(WIESS Paper)](https://www.usenix.org/legacy/publications/library/proceedings/osdi2000/wiess2000/full_papers/dinechin/dinechin_html/index.html)  
+[例外処理の簡単な説明？](http://www.systemcall.eu/blog/2010/10/zero-cost-exception-handling-in-cpp/)
 ## ダンプ方法
 dwarfの.eh_frameをダンプしたいなら，
 ```
