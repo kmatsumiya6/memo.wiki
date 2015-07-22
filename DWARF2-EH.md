@@ -21,6 +21,11 @@ dwarfの.eh_frameをダンプしたいなら，
 ```
 readelf -wf filename > filename.log
 ```
+.gcc_except_tableを直接ダンプはできなさそうなので，アセンブリにコメントをつけることでダンプする．
+```
+gcc -S -dA filename -o filename.s
+```
+`-S`は前処理＆コンパイル処理までして，アセンブリ処理はしないよってオプション．`-dA`はdがデバッグ情報のダンプを示していて，続く文字列で具体的なダンプ内容を指定する．Aを指定するとアセンブリにコメントをつけることができる．
 ##アンワインド処理
 例外がthrowされると，スタックを巻き戻るが，どのスタックフレームでcatchするかを知るためにpersonalityというサブルーチンをつかう．  
 フェーズ1：_UA_SEARCH_PHASEフラグをオンにして，personalityを繰り返し呼び出す  
