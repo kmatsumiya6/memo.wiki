@@ -72,6 +72,8 @@ $ make linux-menuconfig
         Compile the kernel with debug info
 $ make
 ```
+## QEMU-SAFFRON起動方法
+## ファイルの移動方法
 ## QEMU-SAFFRONをデバッグする．
 ## ASLR無効化
 QEMU起動時にカーネルのコマンドラインオプションに`norandmaps=0`を追加する．  
