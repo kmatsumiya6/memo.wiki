@@ -3,3 +3,8 @@ CentOSが初期でサポートしているIBusを日本語キーボードのレ�
 ```
 $ localectl set-keymap jp106
 ```
+##端末の自動補完の小文字，大文字の区別をなくす
+.inputrcに次を入力
+```
+set completion-ignore-case on
+```
