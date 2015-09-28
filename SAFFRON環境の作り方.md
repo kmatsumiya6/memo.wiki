@@ -73,6 +73,16 @@ $ make linux-menuconfig
 $ make
 ```
 ## QEMU-SAFFRON起動方法
+```
+% ./i386-softmmu/qemu-system-i386                                  \
+   -kernel /home/tsibata/buildroot-2014.08/output/images/bzImage   \
+   -hda /home/tsibata/buildroot-2014.08/output/images/rootfs.ext2  \
+   -append "root=/dev/sda rw"                                      \
+   -m 1g                                                           \
+   -s                                                              \
+   -S
+-----
+```
 ## ファイルの移動方法
 ## QEMU-SAFFRONをデバッグする．
 ## ASLR無効化
