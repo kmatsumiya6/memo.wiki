@@ -38,3 +38,5 @@ $ git commit
 ```
 $ git reset --hard HEAD
 ```
+# originとmasterについて
+originはリモートリポジトリの名前（エイリアス）．masterはブランチの名前
