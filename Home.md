@@ -12,6 +12,7 @@ kmatsumiyaの備忘録wiki
 [dwarf2](dwarf2)  
 [インラインアセンブラ](インラインアセンブラ)  
 [PHPまとめ](PHPまとめ)  
+[intelliJまとめ](intelliJまとめ)
 外部リンク  
 [インラインアセンブラの書き方](http://7ujm.net/linux/asm.html)
 ![256色パレット](https://raw.github.com/wiki/kmatsumiya6/memo/images/color256.png)
