@@ -12,7 +12,7 @@ kmatsumiyaの備忘録wiki
 [dwarf2](dwarf2)  
 [インラインアセンブラ](インラインアセンブラ)  
 [PHPまとめ](PHPまとめ)  
-[intelliJまとめ](intelliJまとめ)　　
+[intelliJまとめ](intelliJまとめ)  
 [linux関連](linux関連)  
 外部リンク  
 [インラインアセンブラの書き方](http://7ujm.net/linux/asm.html)
