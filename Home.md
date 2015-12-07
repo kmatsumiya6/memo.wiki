@@ -13,6 +13,7 @@ kmatsumiyaの備忘録wiki
 [インラインアセンブラ](インラインアセンブラ)  
 [PHPまとめ](PHPまとめ)  
 [intelliJまとめ](intelliJまとめ)　　
+[linux関連](linux関連)  
 外部リンク  
 [インラインアセンブラの書き方](http://7ujm.net/linux/asm.html)
 ![256色パレット](https://raw.github.com/wiki/kmatsumiya6/memo/images/color256.png)
