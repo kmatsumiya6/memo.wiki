@@ -16,6 +16,9 @@ C++の例外処理(unwind-dwarf2)
 [.eh_frameとかのセクションについて](http://refspecs.linuxfoundation.org/LSB_3.0.0/LSB-Core-generic/LSB-Core-generic/ehframechpt.html)  
 [Exception Handling in IA64(WIESS Paper)](https://www.usenix.org/legacy/publications/library/proceedings/osdi2000/wiess2000/full_papers/dinechin/dinechin_html/index.html)  
 [例外処理の簡単な説明？](http://www.systemcall.eu/blog/2010/10/zero-cost-exception-handling-in-cpp/)
+[わかりやすそうなC++例外処理をまとめたところ](http://www.deadp0rk.com/2013/10/03/c-exception-handling-stack-frame-destruction/)  
+[わかりやすそうなC++例外処理をまとめたところ2](http://www.deadp0rk.com/2013/09/22/base_abi/)  
+
 ## ダンプ方法
 dwarfの.eh_frameをダンプしたいなら，
 ```
@@ -25,7 +28,11 @@ readelf -wf filename > filename.log
 ```
 gcc -S -dA filename -o filename.s
 ```
-`-S`は前処理＆コンパイル処理までして，アセンブリ処理はしないよってオプション．`-dA`はdがデバッグ情報のダンプを示していて，続く文字列で具体的なダンプ内容を指定する．Aを指定するとアセンブリにコメントをつけることができる．
+`-S`は前処理＆コンパイル処理までして，アセンブリ処理はしないよってオプション．`-dA`はdがデバッグ情報のダンプを示していて，続く文字列で具体的なダンプ内容を指定する．Aを指定するとアセンブリにコメントをつけることができる．  
+###ファイルパス
+```
+host-gcc-final-4.8.3/libgcc/unwind.inc
+```
 ##アンワインド処理
 例外がthrowされると，スタックを巻き戻るが，どのスタックフレームでcatchするかを知るためにpersonalityというサブルーチンをつかう．  
 フェーズ1：_UA_SEARCH_PHASEフラグをオンにして，personalityを繰り返し呼び出す  
