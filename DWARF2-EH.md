@@ -31,7 +31,8 @@ gcc -S -dA filename -o filename.s
 `-S`は前処理＆コンパイル処理までして，アセンブリ処理はしないよってオプション．`-dA`はdがデバッグ情報のダンプを示していて，続く文字列で具体的なダンプ内容を指定する．Aを指定するとアセンブリにコメントをつけることができる．  
 ###ファイルパス
 ```
-host-gcc-final-4.8.3/libgcc/unwind.inc
+host-gcc-final-4.8.3/libgcc/unwind.inc    #_Unwind_RaiseException
+libgcc/unwind-dw2.c    #uw_install_context
 ```
 ##アンワインド処理
 例外がthrowされると，スタックを巻き戻るが，どのスタックフレームでcatchするかを知るためにpersonalityというサブルーチンをつかう．  
