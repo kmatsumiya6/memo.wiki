@@ -15,7 +15,7 @@ C++の例外処理(unwind-dwarf2)
 [DWARF公式ドキュメント](http://dwarfstd.org/doc/dwarf-2.0.0.pdf)  
 [.eh_frameとかのセクションについて](http://refspecs.linuxfoundation.org/LSB_3.0.0/LSB-Core-generic/LSB-Core-generic/ehframechpt.html)  
 [Exception Handling in IA64(WIESS Paper)](https://www.usenix.org/legacy/publications/library/proceedings/osdi2000/wiess2000/full_papers/dinechin/dinechin_html/index.html)  
-[例外処理の簡単な説明？](http://www.systemcall.eu/blog/2010/10/zero-cost-exception-handling-in-cpp/)
+[例外処理の簡単な説明？](http://www.systemcall.eu/blog/2010/10/zero-cost-exception-handling-in-cpp/)  
 [わかりやすそうなC++例外処理をまとめたところ](http://www.deadp0rk.com/2013/10/03/c-exception-handling-stack-frame-destruction/)  
 [わかりやすそうなC++例外処理をまとめたところ2](http://www.deadp0rk.com/2013/09/22/base_abi/)  
 
