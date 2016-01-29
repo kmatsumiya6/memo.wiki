@@ -5,7 +5,7 @@ kmatsumiyaの備忘録wiki
 [linuxのシグナル](linuxのシグナル)  
 [デバッグテクニック](デバッグテクニック)  
 [vimプラグインの説明](vimプラグインの説明)  
-[SAFFRON環境の作り方](SAFFRON環境の作り方)  
+[環境の作り方](環境の作り方)  
 [CentOS関係](CentOS関係)  
 [例外処理（DWARF2 EH）](DWARF2 EH)  
 [例外処理(SJLJ)](SJLJ)  
